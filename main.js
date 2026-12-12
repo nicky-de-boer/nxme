@@ -20,6 +20,15 @@ const PROJECTS = {
       ['Source', 'https://github.com/nicky-de-boer/klopperij'],
     ],
   },
+  padelballen: {
+    title: 'PadelBallen',
+    tag: 'Price comparison · padel',
+    text: 'Compares padel ball prices across Dutch webshops every day, so you see what one ball really costs, from a single tube to a full box.',
+    links: [
+      ['Find a deal', 'https://www.padelbalaanbiedingen.nl/'],
+      ['Source', 'https://github.com/nicky-de-boer/PadelBallen'],
+    ],
+  },
 };
 
 const C = {
@@ -90,7 +99,7 @@ function init() {
   world.add(canal);
 
   // Trees
-  [[-4, 2.6], [-3.2, 3.6], [4.2, -2.4], [0.6, -4.2], [-4.6, -1.6], [3.6, 3.2]].forEach(([x, z], i) => {
+  [[-4, 2.6], [-3.2, 3.6], [4.9, -0.6], [-1.4, -4.4], [-4.6, -1.6], [3.6, 3.2]].forEach(([x, z], i) => {
     const h = 0.9 + (i % 3) * 0.25;
     world.add(mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4, 5), mat(C.soil), { x, y: 0.32, z }));
     world.add(mesh(new THREE.ConeGeometry(0.45, h, 6), mat(C.tree), { x, y: 0.5 + h / 2, z }));
@@ -153,7 +162,25 @@ function init() {
     scene.add(g);
   });
 
-  const targets = [mill, golf];
+  // Padel court (PadelBallen)
+  const court = new THREE.Group();
+  court.position.set(2.1, 0.12, -3.0);
+  court.rotation.y = 0.35;
+  court.add(mesh(new THREE.BoxGeometry(2.8, 0.08, 1.5), mat(0x2f6fb0), { y: 0.04, receive: true }));
+  const line = mat(C.white);
+  court.add(mesh(new THREE.BoxGeometry(0.03, 0.01, 1.5), line, { x: -0.8, y: 0.085, cast: false }));
+  court.add(mesh(new THREE.BoxGeometry(0.03, 0.01, 1.5), line, { x: 0.8, y: 0.085, cast: false }));
+  court.add(mesh(new THREE.BoxGeometry(1.6, 0.01, 0.03), line, { y: 0.085, cast: false }));
+  court.add(mesh(new THREE.BoxGeometry(0.03, 0.28, 1.5), mat(C.ink), { y: 0.22 }));
+  const glass = new THREE.MeshStandardMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.35, roughness: 0.1 });
+  [-1.4, 1.4].forEach((x) => court.add(mesh(new THREE.BoxGeometry(0.04, 0.7, 1.5), glass, { x, y: 0.43, cast: false })));
+  const padelBall = mesh(new THREE.SphereGeometry(0.09, 12, 8), mat(0xd8f03a, { flatShading: false }), { y: 0.5 });
+  court.add(padelBall);
+  court.userData.id = 'padelballen';
+  court.userData.labelY = 1.4;
+  world.add(court);
+
+  const targets = [mill, golf, court];
 
   // Controls
   const controls = new OrbitControls(camera, canvas);
@@ -244,6 +271,9 @@ function init() {
     flag.rotation.y = Math.sin(t * 2) * 0.25;
     if (!reduce) {
       ball.position.y = 0.23 + Math.abs(Math.sin(t * 2.2)) * (hovered === golf ? 0.5 : 0.12);
+      const rally = Math.sin(t * (hovered === court ? 3 : 1.6));
+      padelBall.position.x = rally * 1.1;
+      padelBall.position.y = 0.2 + (1 - rally * rally) * 0.6;
       clouds.forEach((c) => { c.position.x += Math.sin(t * 0.2 + c.userData.phase) * 0.004; });
     }
     targets.forEach((o) => {
