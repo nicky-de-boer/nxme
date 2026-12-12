@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NXme · Small things, built with wind in the sails</title>
-  <meta name="claude:search" content="A personal developer portfolio homepage for NXme with a playful Dutch polder look: sky blue ground, a spinning windmill illustration and rounded project cards. Visitors browse current projects, a windmill browser game for kids and a fantasy golf league dashboard, and follow links to play or view source.">
+  <meta name="claude:search" content="A personal developer portfolio homepage for NXme with a playful Dutch polder look: sky blue ground, an interactive 3D polder island with a spinning windmill and a golf green, plus rounded project cards. Visitors drag to rotate the island, click a model to open a project, and browse current projects, a windmill browser game for kids and a fantasy golf league dashboard, and follow links to play or view source.">
   <meta name="description" content="NXme: playful web projects, from a Dutch windmill game for kids to a fantasy golf league dashboard.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E2A47'/%3E%3Cpath d='M16 16V4M16 16h12M16 16v12M16 16H4' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23C4501A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="main.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -24,36 +26,23 @@
     </header>
 
     <main>
-      <section id="top" class="hero">
-        <div class="hero-text">
-          <p class="eyebrow">Maker · developer · tinkerer</p>
-          <h1>Small things,<br>built with <em>wind</em> in the sails.</h1>
-          <p class="lede">I make playful web things: games for kids, dashboards for friends, and whatever I can't stop thinking about this week. This is where they all live.</p>
-          <div class="actions">
-            <a class="btn primary" href="#work">See what I'm building</a>
-            <a class="btn outline" href="#about">Say hi</a>
+      <section id="top" class="stage" aria-label="Intro">
+        <div class="stage-inner">
+          <div id="stage" class="scene-box">
+            <canvas id="scene" aria-hidden="true"></canvas>
+            <div id="labels" class="labels"></div>
+            <p class="hint">Drag to spin · tap the windmill or the green</p>
           </div>
-        </div>
-        <div class="hero-art">
-          <svg width="280" height="300" viewBox="0 0 240 260" aria-hidden="true">
-            <circle cx="170" cy="60" r="34" fill="#FFD27A"/>
-            <rect x="0" y="222" width="240" height="38" rx="6" fill="#3C6E47"/>
-            <rect x="0" y="236" width="240" height="6" fill="#6FA3C8"/>
-            <path d="M98 230 L106 120 L134 120 L142 230 Z" fill="#0E2A47"/>
-            <path d="M100 120 L120 96 L140 120 Z" fill="#C4501A"/>
-            <rect x="113" y="196" width="14" height="34" rx="7" fill="#EEF3F7"/>
-            <g class="blades">
-              <rect x="116" y="20" width="8" height="100" fill="#0E2A47"/>
-              <rect x="120" y="116" width="100" height="8" fill="#0E2A47"/>
-              <rect x="116" y="120" width="8" height="100" fill="#0E2A47"/>
-              <rect x="20" y="116" width="100" height="8" fill="#0E2A47"/>
-              <rect x="124" y="28" width="26" height="80" fill="#fff" stroke="#0E2A47" stroke-width="3"/>
-              <rect x="132" y="124" width="80" height="26" fill="#fff" stroke="#0E2A47" stroke-width="3"/>
-              <rect x="90" y="132" width="26" height="80" fill="#fff" stroke="#0E2A47" stroke-width="3"/>
-              <rect x="28" y="90" width="80" height="26" fill="#fff" stroke="#0E2A47" stroke-width="3"/>
-              <circle cx="120" cy="120" r="8" fill="#C4501A"/>
-            </g>
-          </svg>
+          <div class="hero-text">
+            <p class="eyebrow">Maker · developer · tinkerer</p>
+            <h1>Small things,<br>built with <em>wind</em> in the sails.</h1>
+            <p class="lede">I make playful web things: games for kids, dashboards for friends, and whatever I can't stop thinking about this week. Spin the island and pick a project.</p>
+            <div class="actions">
+              <button class="chip" type="button" data-open="poldermolen">Poldermolen</button>
+              <button class="chip" type="button" data-open="klopperij">Klopperij</button>
+            </div>
+          </div>
+          <aside id="panel" class="panel" hidden aria-live="polite"></aside>
         </div>
       </section>
 
