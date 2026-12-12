@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NXme · Small things, built with wind in the sails</title>
+  <meta name="claude:search" content="A personal developer portfolio homepage for NXme with a playful Dutch polder look: sky blue ground, an interactive 3D polder island with a spinning windmill and a golf green, plus rounded project cards. Visitors drag to rotate the island, click a model to open a project, and browse current projects, a windmill browser game for kids and a fantasy golf league dashboard, and follow links to play or view source.">
+  <meta name="description" content="NXme: playful web projects, from a Dutch windmill game for kids to a fantasy golf league dashboard.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E2A47'/%3E%3Cpath d='M16 16V4M16 16h12M16 16v12M16 16H4' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23C4501A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="logo" href="#top">NX<span>me</span></a>
+      <nav class="nav" aria-label="Main">
+        <a class="pill" href="#work">Work</a>
+        <a class="pill" href="#about">About</a>
+        <a class="pill dark" href="https://github.com/nicky-de-boer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="top" class="stage" aria-label="Intro">
+        <div class="stage-inner">
+          <div id="stage" class="scene-box">
+            <canvas id="scene" aria-hidden="true"></canvas>
+            <div id="labels" class="labels"></div>
+            <p class="hint">Drag to spin · tap the windmill or the green</p>
+          </div>
+          <div class="hero-text">
+            <p class="eyebrow">Maker · developer · tinkerer</p>
+            <h1>Small things,<br>built with <em>wind</em> in the sails.</h1>
+            <p class="lede">I make playful web things: games for kids, dashboards for friends, and whatever I can't stop thinking about this week. Spin the island and pick a project.</p>
+            <div class="actions">
+              <button class="chip" type="button" data-open="poldermolen">Poldermolen</button>
+              <button class="chip" type="button" data-open="klopperij">Klopperij</button>
+            </div>
+          </div>
+          <aside id="panel" class="panel" hidden aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="section-head">
+          <h2>Currently building</h2>
+          <p>Two projects, more on the way</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-art water">
+              <svg viewBox="0 0 520 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <rect x="0" y="170" width="520" height="70" fill="#3C6E47"/>
+                <rect x="0" y="196" width="520" height="8" fill="#BFD9EA"/>
+                <path d="M240 172 L246 98 L274 98 L280 172 Z" fill="#0E2A47"/>
+                <path d="M260 104 L260 30 M260 104 L334 104 M260 104 L260 178 M260 104 L186 104" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="260" cy="104" r="9" fill="#C4501A"/>
+                <path d="M60 172 l20 -40 l20 40 Z M420 172 l16 -30 l16 30 Z" fill="#2E5A39"/>
+              </svg>
+              <span class="tag">Browser game · for kids</span>
+            </div>
+            <div class="card-body">
+              <h3>Poldermolen</h3>
+              <p>“Ik word molenaar!” A Dutch browser game where kids learn to run their own windmill. Plays right in the browser, no install.</p>
+              <div class="card-links">
+                <a class="go" href="https://nicky-de-boer.github.io/poldermolen/">Play the game</a>
+                <a href="https://github.com/nicky-de-boer/poldermolen">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-art grass">
+              <svg viewBox="0 0 520 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <ellipse cx="380" cy="190" rx="150" ry="40" fill="#4F8A5B"/>
+                <circle cx="380" cy="186" r="7" fill="#0E2A47"/>
+                <path d="M380 186 L380 96" stroke="#fff" stroke-width="4"/>
+                <path d="M380 96 L420 110 L380 124 Z" fill="#E8662B"/>
+                <rect x="40" y="56" width="200" height="140" rx="14" fill="#fff"/>
+                <rect x="60" y="76" width="90" height="10" rx="5" fill="#0E2A47"/>
+                <rect x="60" y="104" width="160" height="12" rx="6" fill="#D5E0EA"/>
+                <rect x="60" y="104" width="128" height="12" rx="6" fill="#E8662B"/>
+                <rect x="60" y="128" width="160" height="12" rx="6" fill="#D5E0EA"/>
+                <rect x="60" y="128" width="96" height="12" rx="6" fill="#3C6E47"/>
+                <rect x="60" y="152" width="160" height="12" rx="6" fill="#D5E0EA"/>
+                <rect x="60" y="152" width="64" height="12" rx="6" fill="#6FA3C8"/>
+              </svg>
+              <span class="tag">Dashboard · fantasy golf</span>
+            </div>
+            <div class="card-body">
+              <h3>Klopperij</h3>
+              <p>The dashboard for our fantasy golf league: standings, picks and bragging rights, all in one place.</p>
+              <div class="card-links">
+                <a class="go" href="https://klopperij-fe.onrender.com">Open dashboard</a>
+                <a href="https://github.com/nicky-de-boer/klopperij">Source</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div>
+          <h2>About NXme</h2>
+          <!-- TODO: replace with a few lines about yourself -->
+          <p>[A few lines about you: what you do, what you like building, where you're based.]</p>
+        </div>
+        <!-- TODO: replace with your email address -->
+        <a class="btn primary" href="mailto:hello@example.com">Get in touch</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">© 2026 NXme · Built by hand, powered by polder wind</footer>
+  </div>
+</body>
+</html>
